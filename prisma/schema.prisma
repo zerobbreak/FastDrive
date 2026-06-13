@@ -1,0 +1,39 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  clerkId   String?   @unique
+  name      String
+  email     String?   @unique
+  createdAt DateTime  @default(now())
+  vehicles  Vehicle[]
+}
+
+model Vehicle {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  make         String
+  model        String
+  year         Int
+  licencePlate String
+  registeredAt DateTime @default(now())
+  purse        Purse?
+}
+
+model Purse {
+  id                       String   @id @default(uuid())
+  vehicleId                String   @unique
+  vehicle                  Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  balanceCents             Int      @default(0)
+  monthlyContributionCents Int
+  goalCents                Int
+  createdAt                DateTime @default(now())
+}

@@ -1,26 +1,65 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import '@/global.css';
 
 import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    // Original Keys for compatibility
+    text: '#1C2740', // Navy primary
+    background: '#F5F6F8', // Page background
+    backgroundElement: '#FFFFFF', // Card background
+    backgroundSelected: '#E6E8EC', // Input border/muted track
+    textSecondary: '#667085',
+
+    // New semantic mappings
+    navy: '#1C2740',
+    navySecondary: '#24334F',
+    navyDeep: '#202B43',
+    brand: '#1C2740',
+    brandSecondary: '#24334F',
+    accent: '#76D8C5', // Teal Accent
+    accentSecondary: '#4D9E93',
+    teal: '#76D8C5',
+    tealDark: '#4D9E93',
+    card: '#FFFFFF',
+    page: '#F5F6F8',
+    success: '#34D399',
+    warning: '#FBBF24',
+    error: '#EF4444',
+    muted: '#98A2B3',
+
+    textPrimary: '#1C2740',
+    textMuted: '#98A2B3',
+    textInverse: '#F8FAFC',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    // Original Keys for compatibility
+    text: '#F8FAFC', // Warm off-white
+    background: '#1C2740', // Navy background
+    backgroundElement: '#202B43', // Deep surface
+    backgroundSelected: '#24334F', // Secondary Navy
+    textSecondary: '#98A2B3',
+
+    // New semantic mappings
+    navy: '#1C2740',
+    navySecondary: '#24334F',
+    navyDeep: '#202B43',
+    brand: '#1C2740',
+    brandSecondary: '#24334F',
+    accent: '#76D8C5', // Teal Accent
+    accentSecondary: '#4D9E93',
+    teal: '#76D8C5',
+    tealDark: '#4D9E93',
+    card: '#202B43',
+    page: '#1C2740',
+    success: '#34D399',
+    warning: '#FBBF24',
+    error: '#EF4444',
+    muted: '#667085',
+
+    textPrimary: '#F8FAFC',
+    textMuted: '#667085',
+    textInverse: '#F8FAFC',
   },
 } as const;
 
@@ -28,14 +67,10 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    sans: 'System',
+    serif: 'Georgia',
+    rounded: 'System',
+    mono: 'Courier',
   },
   default: {
     sans: 'normal',
@@ -44,7 +79,7 @@ export const Fonts = Platform.select({
     mono: 'monospace',
   },
   web: {
-    sans: 'var(--font-display)',
+    sans: 'var(--font-body)',
     serif: 'var(--font-serif)',
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
